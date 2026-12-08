@@ -18,6 +18,13 @@ export const caseStudies = [
   { name: "CA CRM Automation", category: "Professional services · CRM automation", summary: "A CRM automation system built for chartered accountancy practices.", benefit: "Organises client relationship workflows for CA teams." },
   { name: "Modular Kitchen CRM Automation", category: "Home interiors · CRM automation", summary: "A CRM automation system built for modular kitchen businesses.", benefit: "Organises customer relationship workflows for modular kitchen teams." },
   { name: "OCR Extraction Automation", category: "Media · OCR automation", summary: "Upload the respective PDF to extract its content with OCR, collect supporting data from a website, and automatically generate a poster from the combined information.", benefit: "Creates posters from source documents and website data with less manual extraction and re-entry." },
+  { name: "Hutashna CRM", category: "Professional services · CRM", summary: "A customer relationship management system for Hutashna.", benefit: "Brings customer information and relationship workflows into one workspace." },
+  { name: "City2trip", category: "Travel · Web", summary: "A travel-focused digital platform for City2trip.", benefit: "Gives travellers a place to explore the business and start a conversation about their next trip." },
+  { name: "Rotary Rotaract Event Ticketing System", category: "Community · Event ticketing", summary: "An event ticketing system for Rotary and Rotaract events.", benefit: "Gives organisers a shared system for managing event tickets." },
+  { name: "Army Real Estate", category: "Housing · Web", summary: "A real estate digital project for Army Real Estate.", benefit: "Provides an online presence for the real estate business and its enquiries." },
+  { name: "Ark Associates", category: "Professional services · Web", summary: "A business website for Ark Associates.", benefit: "Gives visitors a place to learn about the business and get in touch." },
+  { name: "Raj Defense", category: "Professional services · Web", summary: "A business website for Raj Defense.", benefit: "Brings the organisation’s information and contact journey into one online presence." },
+  { name: "CBG Plant 3D", category: "Local business · 3D visualization", summary: "A 3D visualization project for a compressed biogas plant.", benefit: "Makes the plant concept easier to view and discuss in three dimensions." },
 ] as const;
 
 export const featuredCaseStudies = caseStudies.slice(0, 6);

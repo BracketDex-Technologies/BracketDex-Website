@@ -17,10 +17,14 @@ test("Project Atlas keeps the complete portfolio and offers context navigation",
   const text = html.replace(/<[^>]+>/g, "");
   assert.ok(text.includes("Different contexts. Useful systems."));
   assert.equal((html.match(/<h1\b/g) ?? []).length, 1);
-  assert.equal((html.match(/data-project-card(?:=|\s|>)/g) ?? []).length, 18);
+  assert.equal((html.match(/data-project-card(?:=|\s|>)/g) ?? []).length, 25);
   assert.equal((html.match(/data-atlas-context=/g) ?? []).length, 5);
   assert.match(html, /aria-label="Project context"/);
-  assert.match(text, /All sectors · 18 projects/);
+  assert.match(text, /All sectors · 25 projects/);
+  for (const name of ["Hutashna CRM", "City2trip", "Rotary Rotaract Event Ticketing System", "Army Real Estate", "Ark Associates", "Raj Defense", "CBG Plant 3D"]) {
+    assert.ok(text.includes(name), `${name} appears in the portfolio`);
+    assert.ok(html.includes(`/contact?project=${encodeURIComponent(name)}`), `${name} has a project enquiry link`);
+  }
   assert.match(html, /href="\/contact\?topic=project-brief"/);
   assert.match(html, /aria-label="Primary navigation"/);
   assert.match(html, /aria-label="Footer navigation"/);
@@ -36,7 +40,7 @@ test("portfolio items retain their original Atlas context and selected projects 
     ["Smart Tap AI", "Business & operations"],
     ["CA CRM Automation", "CRM & professional services"],
   ]);
-  assert.equal(caseStudies.length, 18);
+  assert.equal(caseStudies.length, 25);
   for (const study of caseStudies) {
     const memberships = contexts.filter((context) => projectMatchesCategory(study.category, context, study.name));
     const originalContext = automationProjects.get(study.name);
