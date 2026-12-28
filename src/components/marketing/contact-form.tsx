@@ -52,10 +52,12 @@ export function ContactForm({ className }: ContactFormProps = {}) {
       "business-automation": "business automation", "cloud-devops": "cloud and DevOps",
       "digital-growth": "digital growth", "project-brief": "a new project",
       "define-change": "improving a business workflow", "repeated-approvals": "simplifying repeated approvals",
+      "fragmented-records": "bringing fragmented records together",
+      "growing-demand": "managing growing demand and capacity",
     };
     const key = params.get("service") || params.get("topic") || params.get("scenario") || "";
     const project = caseStudies.find(study => study.name === params.get("project"));
-    const opening = project ? `I'd like to discuss a project similar to ${project.name}.` : topics[key] ? `I'd like to discuss ${topics[key]}.` : "";
+    const opening = project ? `I'd like to discuss a project similar to ${project.name}.` : Object.hasOwn(topics, key) ? `I'd like to discuss ${topics[key]}.` : "";
     if (opening && !getValues("message")) setValue("message", `${opening}\n\n`);
   }, [getValues, setValue]);
 

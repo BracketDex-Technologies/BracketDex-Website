@@ -15,7 +15,6 @@ Retrieved 2026-10-23. Logos identify documented technologies, not partnerships o
 - PostgreSQL: https://www.postgresql.org/media/img/about/press/elephant.png .
 - AWS: https://a0.awsstatic.com/libra-css/images/site/touch-icon-ipad-144-smile.png .
 - Google Cloud: https://www.gstatic.com/images/branding/product/2x/google_cloud_64dp.png .
-  The unused `google-cloud.svg` is the vendor wordmark from https://www.gstatic.com/cgc/google-cloud-logo-fullcolor.svg; the interface uses the icon-only PNG.
 - Docker: https://www.docker.com/app/uploads/2024/02/cropped-docker-logo-favicon-192x192.png — usage: https://www.docker.com/company/newsroom/media-resources/ .
 - Kubernetes: https://raw.githubusercontent.com/cncf/artwork/main/projects/kubernetes/icon/color/kubernetes-icon-color.svg — CNCF official artwork repository.
 - LangChain: https://mintcdn.com/langchain-5e9cc07a/8njVp3mXF3LrAS1d/images/brand/docs-favicon.png — asset served by https://docs.langchain.com .
