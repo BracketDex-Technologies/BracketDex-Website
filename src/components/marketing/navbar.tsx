@@ -209,7 +209,7 @@ export function Navbar({
     let animationFrame = 0;
     const updateSurfaceTone = () => {
       animationFrame = 0;
-      const sampleY = Math.min(window.innerHeight - 1, Math.round(header.getBoundingClientRect().height + 1));
+      const sampleY = Math.min(window.innerHeight - 1, Math.round(header.getBoundingClientRect().height / 2));
       const surface = document
         .elementsFromPoint(window.innerWidth / 2, sampleY)
         .find((element) => !header.contains(element));

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -9,12 +9,10 @@ import styles from "./services-bento.module.css";
 
 export function ServicesBentoMotion({ children }: { children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
-  const [ready, setReady] = useState(false);
   const reduce = useReducedMotion();
-  useEffect(() => setReady(true), []);
 
   useGSAP(() => {
-    if (!ready || !root.current || reduce) return;
+    if (!root.current || reduce) return;
     gsap.registerPlugin(ScrollTrigger);
     const cleanups: (() => void)[] = [];
     const media = gsap.matchMedia();
@@ -70,7 +68,7 @@ export function ServicesBentoMotion({ children }: { children: ReactNode }) {
       });
     });
     return () => { cleanups.forEach((cleanup) => cleanup()); media.revert(); };
-  }, { scope: root, dependencies: [reduce, ready], revertOnUpdate: true });
+  }, { scope: root, dependencies: [reduce], revertOnUpdate: true });
 
   return (
     <div className={styles.motionRoot} ref={root}>

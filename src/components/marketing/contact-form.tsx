@@ -3,6 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { caseStudies } from "@/content/case-studies";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -28,6 +29,7 @@ type ContactFormProps = {
 };
 
 export function ContactForm({ className }: ContactFormProps = {}) {
+  const router = useRouter();
   const [status, setStatus] = useState<string | null>(null);
   const {
     formState: { errors, isSubmitting },
@@ -84,7 +86,7 @@ export function ContactForm({ className }: ContactFormProps = {}) {
         setStatus("We could not send your enquiry. Please try again or email us directly.");
         return;
       }
-      window.location.href = "/thank-you";
+      router.push("/thank-you");
     } catch {
       setStatus("We could not send your enquiry. Please try again or email us directly.");
     }

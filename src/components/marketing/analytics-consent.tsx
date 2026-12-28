@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import Script from "next/script";
 import Link from "next/link";
 import styles from "./analytics-consent.module.css";
@@ -9,17 +9,34 @@ const id = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ?? "";
 const enabled = /^G-[A-Z0-9]+$/.test(id) && !/^G-X+$/.test(id);
 const storageKey = "bracketdex-analytics-consent";
 
+const listeners = new Set<() => void>();
+let fallbackChoice: string | null = null;
+
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  window.addEventListener("storage", listener);
+  return () => {
+    listeners.delete(listener);
+    window.removeEventListener("storage", listener);
+  };
+}
+
+function getSnapshot(): string | null {
+  try { return localStorage.getItem(storageKey); } catch { return fallbackChoice; }
+}
+
+function getServerSnapshot(): undefined {
+  return undefined;
+}
+
 export function AnalyticsConsent() {
-  const [choice, setChoice] = useState<string | null>(null);
-  const [ready, setReady] = useState(false);
+  const choice = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   const [open, setOpen] = useState(false);
-  useEffect(() => {
-    try { setChoice(localStorage.getItem(storageKey)); } catch { /* Consent can still be chosen for this visit. */ }
-    setReady(true);
-  }, []);
-  if (!enabled || !ready) return null;
+  if (!enabled || choice === undefined) return null;
   function choose(value: "accepted" | "declined") {
+    fallbackChoice = value;
     try { localStorage.setItem(storageKey, value); } catch { /* Storage may be disabled. */ }
+    listeners.forEach((listener) => listener());
     if (choice === "accepted" && value === "declined") {
       // Reload clears the already-loaded analytics runtime after withdrawal.
       for (const cookie of document.cookie.split(";")) {
@@ -30,7 +47,6 @@ export function AnalyticsConsent() {
       }
       location.reload();
     }
-    setChoice(value);
     setOpen(false);
   }
   return <>

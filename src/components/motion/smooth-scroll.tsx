@@ -204,7 +204,15 @@ export function SmoothScroll({
   useNativeScrollSync(!!reduce, nativeSource, scrollY, progress, velocity);
 
   const api = useMemo<SmoothScrollApi>(
-    () => ({ lenis: lenisRef.current, scrollY, progress, velocity, scrollTo }),
+    () => ({
+      get lenis() {
+        return lenisRef.current;
+      },
+      scrollY,
+      progress,
+      velocity,
+      scrollTo,
+    }),
     [scrollY, progress, velocity, scrollTo],
   );
 

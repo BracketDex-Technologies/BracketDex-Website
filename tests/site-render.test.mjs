@@ -105,7 +105,7 @@ test("navbar keeps a compact desktop and mobile rhythm", () => {
   assert.match(css, /width:\s*min\(calc\(100% - 4rem\),\s*75rem\)/);
   assert.match(css, /margin-inline:\s*auto/);
   assert.match(css, /border-bottom:\s*0\.5px solid rgb\(23 23 23 \/ 14%\)/);
-  assert.match(css, /data-scrolled="true"[\s\S]*background:\s*transparent[\s\S]*backdrop-filter:\s*blur\(16px\)/);
+  assert.match(css, /data-scrolled="true"[\s\S]*background:\s*rgb\(255 255 255 \/ 38%\)[\s\S]*backdrop-filter:\s*blur\(16px\)/);
   assert.match(css, /data-surface="dark"[\s\S]*background:\s*rgb\(255 255 255 \/ 14%\)/);
   assert.doesNotMatch(css, /linear-gradient/);
   assert.doesNotMatch(css, /background:\s*rgb\(255 255 255 \/ 52%\)/);
