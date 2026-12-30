@@ -48,3 +48,10 @@ test("home shows the locked headline, the five-page menu and a labelled sample s
   assert.match(html, />Sample</);
   assert.match(html, /WiseMelon, one of them, works with 50\+ schools/);
 });
+
+test("home tells the one-order story as readable text", async () => {
+  const text = (await getHtml("/")).replace(/<!-- -->/g, "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ");
+  for (const line of ["One order. Five places.", "One order. One place.", "Excel sheet", "Follow up"]) {
+    assert.ok(text.includes(line), line);
+  }
+});
