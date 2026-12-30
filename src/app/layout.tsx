@@ -1,49 +1,32 @@
 import type { Metadata, Viewport } from "next";
-import { AnalyticsConsent } from "@/components/marketing/analytics-consent";
-import { Instrument_Sans, Syne } from "next/font/google";
 import localFont from "next/font/local";
 
 import { AgentationToolbar } from "@/components/dev/agentation-toolbar";
+import { AnalyticsConsent } from "@/components/marketing/analytics-consent";
 import { SiteLoader } from "@/components/marketing/site-loader";
 import { SITE_LOADER_BOOTSTRAP } from "@/components/marketing/site-loader-bootstrap";
-import { SmoothScroll } from "@/components/motion/smooth-scroll";
-import { ProgressiveTextReveal } from "@/components/motion-primitives/progressive-text-reveal";
 import { JsonLd } from "@/components/seo/json-ld";
+import { Footer } from "@/components/site/footer";
+import { Nav } from "@/components/site/nav";
+import { SmoothScroll } from "@/components/site/smooth-scroll";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 
 import "./globals.css";
-import "./editorial.css";
-import "./scroll-pages.css";
-import "./premium.css";
-import "./typography.css";
+import "./loader.css";
 
-const pontano = localFont({
-  src: "../assets/fonts/pontano-sans/PontanoSans-VariableFont_wght.ttf",
+const schibsted = localFont({
+  src: "../assets/fonts/schibsted-grotesk/schibsted-grotesk-latin-wght-normal.woff2",
   display: "swap",
-  variable: "--font-body",
-  weight: "300 700",
+  variable: "--font-schibsted",
+  weight: "400 900",
 });
 
-const stint = localFont({
-  src: "../assets/fonts/stint-ultra-expanded/StintUltraExpanded-Regular.ttf",
+const bigShoulders = localFont({
+  src: "../assets/fonts/big-shoulders-display/big-shoulders-display-latin-wght-normal.woff2",
   display: "swap",
-  variable: "--font-display",
-  weight: "400",
-});
-
-const instrumentSans = Instrument_Sans({
-  display: "swap",
-  subsets: ["latin"],
-  variable: "--font-hero-body",
-  weight: "variable",
-});
-
-const syne = Syne({
-  display: "swap",
-  subsets: ["latin"],
-  variable: "--font-hero-display",
-  weight: "variable",
+  variable: "--font-big-shoulders",
+  weight: "100 900",
 });
 
 export const metadata: Metadata = {
@@ -81,30 +64,26 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html className="dark" lang="en" suppressHydrationWarning>
+    <html className={`${schibsted.variable} ${bigShoulders.variable}`} lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: SITE_LOADER_BOOTSTRAP }} />
       </head>
-      <body className={`${pontano.variable} ${stint.variable} ${instrumentSans.variable} ${syne.variable}`}>
+      <body>
         <SiteLoader />
         <AnalyticsConsent />
         <div id="site-content">
-          <SmoothScroll root lerp={0.15} wheelMultiplier={1}>
-            <a className="skip-link" href="#main-content">
-              Skip to main content
-            </a>
-            <JsonLd data={organizationJsonLd} />
-            <JsonLd data={websiteJsonLd} />
-            <ProgressiveTextReveal />
-            {children}
-            <AgentationToolbar />
-          </SmoothScroll>
+          <SmoothScroll />
+          <a className="skip-link" href="#main-content">
+            Skip to main content
+          </a>
+          <JsonLd data={organizationJsonLd} />
+          <JsonLd data={websiteJsonLd} />
+          <Nav />
+          {children}
+          <Footer />
+          <AgentationToolbar />
         </div>
       </body>
     </html>

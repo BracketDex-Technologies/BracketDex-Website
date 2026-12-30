@@ -1,0 +1,265 @@
+/* Default is a still page. Pinning is added below only when motion is welcome and there is height for it. */
+.stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(6rem, 13svh, 8rem) var(--gutter) 4rem;
+  text-align: center;
+}
+
+.title {
+  width: 100%;
+}
+
+.lead,
+.loud,
+.loud > span {
+  display: block;
+}
+
+.lead {
+  font-size: clamp(1.9rem, min(4.3vw, 7svh), 4rem);
+}
+
+.loud {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 0.1em;
+  font-size: clamp(3.25rem, min(20vw, 11svh), 7rem);
+}
+
+.stop {
+  color: var(--accent);
+}
+
+.enter {
+  display: block;
+  transition:
+    opacity 0.7s var(--ease-physical) calc(var(--i) * 60ms),
+    transform 0.8s var(--ease-physical) calc(var(--i) * 60ms);
+}
+
+/* The words wait for the loader's wordmark to land, so it never flies across them. */
+:global(html[data-site-loader="pending"]) .enter {
+  opacity: 0;
+  transform: translateY(1.25rem);
+  transition: none;
+}
+
+.support {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+}
+
+.line {
+  max-width: 42rem;
+  margin-top: clamp(1rem, 3svh, 1.75rem);
+  font-size: clamp(1rem, 1.35vw, 1.2rem);
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.actions {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.25rem;
+  margin-top: clamp(1rem, 3svh, 1.75rem);
+}
+
+.actions > :global(.btn) {
+  min-height: 3.25rem;
+  justify-content: center;
+}
+
+.secondary {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.trust {
+  margin-top: clamp(0.5rem, 2svh, 1.25rem);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  opacity: 0.68;
+  text-wrap: balance;
+}
+
+.screen {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 84rem;
+  flex: none;
+  height: 34rem;
+  margin-top: clamp(1.5rem, 4svh, 2.5rem);
+  transform-origin: 50% 0;
+  text-align: left;
+}
+
+.window {
+  height: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--white);
+  box-shadow: 0 30px 70px -26px rgb(0 0 0 / 0.35);
+  font-size: 0.875rem;
+}
+
+.bar {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid rgb(0 0 0 / 0.07);
+  padding: 0.95rem 1.25rem;
+}
+
+.bar span {
+  opacity: 0.55;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  padding: 1rem;
+}
+
+/* A phone shows the first two stages rather than squeezing four. */
+.column:nth-child(n + 3) {
+  display: none;
+}
+
+.column > p,
+.today > p {
+  margin-bottom: 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  opacity: 0.6;
+}
+
+.card {
+  margin-bottom: 0.6rem;
+  border-radius: 8px;
+  background: #efeee9;
+  padding: 0.7rem 0.75rem;
+  line-height: 1.35;
+}
+
+.card small {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.75rem;
+  opacity: 0.65;
+}
+
+.today {
+  padding: 0.25rem 1rem 1rem;
+}
+
+.task {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1rem;
+  border-top: 1px solid rgb(0 0 0 / 0.07);
+  padding: 0.7rem 0;
+}
+
+.task span:nth-child(2) {
+  display: none;
+}
+
+@media (min-width: 761px) {
+  .lead {
+    margin-top: 0;
+  }
+
+  .loud {
+    flex-direction: row;
+    justify-content: center;
+    gap: 0.2em;
+    font-size: clamp(4rem, min(11.4vw, 21svh), 12.5rem);
+    white-space: nowrap;
+  }
+
+  .actions {
+    width: auto;
+    flex-direction: row;
+    align-items: center;
+    gap: 1.75rem;
+  }
+
+  .actions > :global(.btn) {
+    min-height: 2.875rem;
+  }
+
+  .board {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .column:nth-child(n + 3) {
+    display: block;
+  }
+
+  .task {
+    grid-template-columns: minmax(0, 1fr) 10rem 4rem;
+  }
+
+  .task span:nth-child(2) {
+    display: block;
+    opacity: 0.6;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-height: 35rem) {
+  .hero {
+    height: 200svh;
+  }
+
+  .stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+    padding-bottom: 0;
+  }
+
+  .stage > * {
+    flex-shrink: 0;
+  }
+
+  .screen {
+    height: calc(100svh - 7rem);
+    transform: scale(0.94);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-height: 35rem) and (min-width: 761px) {
+  .hero {
+    height: 240svh;
+  }
+
+  .screen {
+    transform: scale(0.8);
+  }
+}
+
+/* Motion turned off: one soft fade, nothing moves. */
+@media (prefers-reduced-motion: reduce) {
+  .stage {
+    animation: soft-in 0.4s ease both !important;
+  }
+}
+
+@keyframes soft-in {
+  from {
+    opacity: 0;
+  }
+}
