@@ -11,8 +11,11 @@ import { contactDetails } from "@/lib/site";
 
 export const dynamicParams = false;
 
+// Pages with their own design have their own folder under src/app.
 export function generateStaticParams() {
-  return Object.keys(routedPages).map((slug) => ({ slug }));
+  return Object.keys(routedPages)
+    .filter((slug) => slug !== "services")
+    .map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {

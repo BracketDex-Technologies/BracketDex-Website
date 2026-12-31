@@ -13,7 +13,7 @@ export function Nav() {
   const pathname = usePathname();
   const headerRef = useRef<HTMLElement>(null);
   const menuRef = useRef<HTMLDialogElement>(null);
-  const [tone, setTone] = useState<"light" | "dark">("light");
+  const [tone, setTone] = useState("light");
   const [scrolled, setScrolled] = useState(false);
 
   // The bar takes its colour from whatever section sits under it.
@@ -27,7 +27,7 @@ export function Nav() {
       const under = document
         .elementsFromPoint(window.innerWidth / 2, header.offsetHeight / 2)
         .find((element) => !header.contains(element) && !element.closest(".bd-site-loader"));
-      setTone(under?.closest("[data-tone]")?.getAttribute("data-tone") === "dark" ? "dark" : "light");
+      setTone(under?.closest("[data-tone]")?.getAttribute("data-tone") ?? "light");
     };
     const schedule = () => {
       if (!frame) frame = window.requestAnimationFrame(read);

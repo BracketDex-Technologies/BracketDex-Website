@@ -55,3 +55,40 @@ test("home tells the one-order story as readable text", async () => {
     assert.ok(text.includes(line), line);
   }
 });
+
+test("home has the four services with sample pictures and links", async () => {
+  const text = (await getHtml("/")).replace(/<!-- -->/g, "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ");
+  for (const line of ["CRM", "ERP", "AI automation", "Custom software", "See ERP in detail", "Schedule PDF"]) {
+    assert.ok(text.includes(line), line);
+  }
+});
+
+test("home explains how a project runs in four steps", async () => {
+  const text = (await getHtml("/")).replace(/<!-- -->/g, "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ");
+  for (const line of ["From first call to daily use.", "Understand", "Design", "Build", "Support", "We need from you"]) {
+    assert.ok(text.includes(line), line);
+  }
+});
+
+test("home ends with short questions and one clear way to start", async () => {
+  const html = await getHtml("/");
+  const text = html.replace(/<!-- -->/g, "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ");
+  for (const line of ["Before you call us.", "Will my team be able to use it?", "Let’s build it.", "Start a project"]) {
+    assert.ok(text.includes(line), line);
+  }
+  assert.equal((html.match(/<details/g) ?? []).length, 5);
+  assert.ok(html.includes('href="tel:+918605589062"'), "phone link");
+});
+
+test("services page has a part for each service and Home links to it", async () => {
+  const home = await getHtml("/");
+  const html = await getHtml("/services");
+  for (const id of ["crm", "erp", "ai", "custom"]) {
+    assert.ok(home.includes(`href="/services#${id}"`), `Home links to ${id}`);
+    assert.match(html, new RegExp(`<section[^>]*id="${id}"`));
+  }
+  const text = html.replace(/<!-- -->/g, "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ");
+  for (const line of ["What we build, and when you need it.", "Cloud and DevOps", "Not sure which one you need?"]) {
+    assert.ok(text.includes(line), line);
+  }
+});

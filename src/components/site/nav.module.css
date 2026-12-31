@@ -29,6 +29,21 @@
   box-shadow: 0 1px 0 rgb(251 250 247 / 0.14);
 }
 
+/* Over the orange and white service panels the bar takes their colour. */
+.header[data-scrolled][data-nav-tone="accent"] {
+  background: var(--accent);
+}
+
+.header[data-scrolled][data-nav-tone="white"] {
+  background: var(--white);
+}
+
+.header[data-nav-tone="accent"] .actions > :global(.btn):hover {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--white);
+}
+
 .wordmark {
   display: block;
   flex: none;
@@ -41,7 +56,7 @@
   height: auto;
 }
 
-.header[data-nav-tone="light"] .logoLight,
+.header:not([data-nav-tone="dark"]) .logoLight,
 .header[data-nav-tone="dark"] .logoDark {
   display: none;
 }

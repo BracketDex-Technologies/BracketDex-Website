@@ -1,0 +1,127 @@
+.close {
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(0.75rem, 2.5svh, 2rem);
+  overflow: hidden;
+  background: var(--accent);
+  color: var(--ink);
+  padding: 6rem var(--gutter) 2rem;
+}
+
+.words {
+  width: 100%;
+  font-size: clamp(4.5rem, 17vw, 16rem);
+  text-align: center;
+}
+
+.row {
+  display: block;
+}
+
+.copy,
+.second {
+  display: none;
+}
+
+/* Moving: one long line per row. Full-bleed, past the page gutters. */
+.close[data-live] .words {
+  width: auto;
+  align-self: stretch;
+  margin-inline: calc(-1 * var(--gutter));
+  font-size: clamp(7rem, min(38vw, 22svh), 12rem);
+  text-align: left;
+}
+
+.close[data-live] .row {
+  display: flex;
+  width: max-content;
+  gap: 0.25em;
+  white-space: nowrap;
+}
+
+.close[data-live] .copy {
+  display: inline;
+}
+
+/* Two classes, so these win over the shared .btn whatever order the styles load in. */
+.close .action {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--white);
+  padding-inline: 2rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .close .action:hover {
+    border-color: var(--white);
+    background: var(--white);
+    color: var(--ink);
+  }
+}
+
+.mark {
+  width: min(100%, 50rem, 88svh);
+  height: auto;
+  order: 1;
+}
+
+.contact {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 1.0625rem;
+  text-align: center;
+}
+
+.foot {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  order: 2;
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.foot nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1.25rem;
+}
+
+.foot nav > * {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+}
+
+.foot address {
+  font-style: normal;
+  opacity: 0.8;
+}
+
+@media (min-width: 761px) {
+  .close[data-live] .second {
+    display: none;
+  }
+
+  .close[data-live] .words {
+    font-size: clamp(6rem, min(19vw, 28svh), 20rem);
+  }
+
+  .contact {
+    flex-direction: row;
+    gap: 2rem;
+    order: 2;
+    font-size: 0.9375rem;
+  }
+
+  .foot {
+    order: 3;
+  }
+}

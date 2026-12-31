@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 
 import { JsonLd } from "@/components/seo/json-ld";
 import { Hero } from "@/components/site/hero";
+import { HowItRuns } from "@/components/site/how-it-runs";
 import { OneOrder } from "@/components/site/one-order";
+import { Questions } from "@/components/site/questions";
+import { Services } from "@/components/site/services";
 import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata("/");
@@ -14,6 +17,9 @@ export default function Home() {
       <JsonLd data={buildBreadcrumbJsonLd("/")} />
       <Hero />
       <OneOrder />
+      <Services />
+      <HowItRuns />
+      <Questions />
     </main>
   );
 }
