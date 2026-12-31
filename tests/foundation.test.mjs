@@ -92,3 +92,21 @@ test("services page has a part for each service and Home links to it", async () 
     assert.ok(text.includes(line), line);
   }
 });
+
+test("work page tells four projects in full and lists the rest", async () => {
+  const html = await getHtml("/projects");
+  assert.equal((html.match(/<article/g) ?? []).length, 4);
+  const text = html.replace(/<!-- -->/g, "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ");
+  for (const line of ["Work we have built.", "WiseMelon", "ReManage Society", "Samavet", "NativeBerry", "More work", "QuoteFlow", "Kiosk Learning Lab"]) {
+    assert.ok(text.includes(line), line);
+  }
+});
+
+test("about page says who we are and how we work, with no unproven claim", async () => {
+  const html = await getHtml("/about");
+  const text = html.replace(/<!-- -->/g, "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ");
+  for (const line of ["The people behind the systems.", "How we work", "We write it down.", "GreenPune", "Come talk to us in Hinjawadi, Pune."]) {
+    assert.ok(text.includes(line), line);
+  }
+  assert.ok(!html.includes("8×"), "old growth claim is gone");
+});

@@ -8,7 +8,7 @@ export const questions = {
     },
     {
       question: "Will my team be able to use it?",
-      answer: "We build around the words and steps your team already knows, and help them learn it.",
+      answer: "We build around the words and steps your team already knows. We can also help them learn it.",
     },
     {
       question: "Can you work with software we already have?",
@@ -20,7 +20,7 @@ export const questions = {
     },
     {
       question: "What will it cost, and how long?",
-      answer: "It depends on the work. You get both in writing before we build.",
+      answer: "It depends on the work. We talk through cost and time with you before we build.",
     },
   ],
 } as const;

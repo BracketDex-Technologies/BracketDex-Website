@@ -14,7 +14,7 @@ export const dynamicParams = false;
 // Pages with their own design have their own folder under src/app.
 export function generateStaticParams() {
   return Object.keys(routedPages)
-    .filter((slug) => slug !== "services")
+    .filter((slug) => !["services", "projects", "about"].includes(slug))
     .map((slug) => ({ slug }));
 }
 

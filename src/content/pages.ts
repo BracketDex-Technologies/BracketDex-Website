@@ -133,7 +133,7 @@ export const pageContent = {
   about: {
     title: "About BracketDex Technologies",
     description:
-      "Learn about BracketDex Technologies, our mission, vision, and commitment to helping businesses grow through technology.",
+      "Who BracketDex Technologies is, how we work, and where to find us in Pune.",
     eyebrow: "About",
     primaryCta: contactCta,
     secondaryCta: "View Services",
