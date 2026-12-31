@@ -9,6 +9,7 @@
 }
 
 .headline {
+  scroll-margin-top: 6rem;
   font-size: clamp(2.25rem, 5vw, 4.5rem);
   font-weight: 500;
   letter-spacing: -0.035em;

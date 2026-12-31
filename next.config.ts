@@ -5,6 +5,13 @@ const nextConfig: NextConfig = {
   distDir: process.env.NEXT_BUILD_DIR || ".next",
   poweredByHeader: false,
   reactStrictMode: true,
+  // Removed pages send their visitors on, so old links and search results still work.
+  async redirects() {
+    return [
+      { source: "/solutions", destination: "/services", permanent: true },
+      { source: "/faq", destination: "/#questions", permanent: true },
+    ];
+  },
   turbopack: { root: fileURLToPath(new URL(".", import.meta.url)) },
   outputFileTracingRoot: fileURLToPath(new URL(".", import.meta.url)),
   images: {

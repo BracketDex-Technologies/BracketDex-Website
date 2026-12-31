@@ -1,0 +1,110 @@
+/* The calmest page: no motion beyond the press on a tap. */
+.page {
+  background: var(--paper);
+  color: var(--ink);
+  padding: 7.5rem var(--gutter) 6rem;
+}
+
+.headline {
+  font-size: clamp(2.25rem, 5vw, 4.5rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.direct {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.dial {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  border: 1px solid var(--ink);
+  border-radius: 10px;
+  padding: 1.1rem 1.5rem;
+  transition:
+    transform 0.16s cubic-bezier(0.2, 1, 0.3, 1),
+    background-color 0.2s;
+}
+
+.dial:active {
+  transform: scale(0.98);
+}
+
+.action {
+  font-size: 1.625rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.value {
+  overflow-wrap: anywhere;
+  font-size: 0.9375rem;
+  opacity: 0.7;
+}
+
+.write {
+  max-width: 40rem;
+  margin-top: 3.5rem;
+}
+
+.write h2 {
+  margin-bottom: 1.5rem;
+  font-size: clamp(1.5rem, 2.4vw, 1.875rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.form > div {
+  gap: 1rem;
+}
+
+.form label {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* 16px text stops phones from zooming in on focus. */
+.form input,
+.form textarea {
+  border-color: rgb(12 13 14 / 0.25);
+  border-radius: 8px;
+  background: var(--white);
+  font-size: 1rem;
+}
+
+.form input {
+  height: 3rem;
+}
+
+.form textarea {
+  min-height: 8.25rem;
+}
+
+.form input[aria-invalid="true"],
+.form textarea[aria-invalid="true"] {
+  border-color: var(--destructive);
+}
+
+.form button {
+  align-self: flex-start;
+  justify-content: center;
+}
+
+@media (min-width: 761px) {
+  .direct {
+    grid-template-columns: minmax(0, 24rem) minmax(0, 32rem);
+    gap: 1.25rem;
+    margin-top: 2.75rem;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dial:hover {
+    background: var(--white);
+  }
+}

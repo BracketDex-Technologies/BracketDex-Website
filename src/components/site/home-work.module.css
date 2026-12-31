@@ -1,0 +1,96 @@
+/* A quiet scene between the process and the questions. No scroll motion. */
+.section {
+  background: var(--paper);
+  color: var(--ink);
+  padding: 6rem var(--gutter);
+}
+
+.headline {
+  font-size: clamp(2.25rem, 5vw, 4.5rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.list {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.list li {
+  border-top: 1px solid rgb(12 13 14 / 0.14);
+  padding-top: 1.25rem;
+}
+
+.list img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 6 / 5;
+  margin-bottom: 1.125rem;
+  border-radius: 12px;
+  background: var(--white);
+  object-fit: cover;
+  object-position: top left;
+}
+
+.list h3 {
+  font-size: clamp(1.5rem, 2.2vw, 1.875rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.category {
+  margin-top: 0.25rem;
+  font-size: 0.8125rem;
+  opacity: 0.7;
+}
+
+.line {
+  max-width: 28rem;
+  margin-top: 0.5rem;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.all {
+  display: inline-block;
+  margin-top: 2.5rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+@media (max-width: 760px) {
+  /* With screens: one project at a time, the next one peeking in. */
+  .list[data-screens] {
+    grid-auto-flow: column;
+    grid-auto-columns: 85%;
+    gap: 0.75rem;
+    margin-inline: calc(-1 * var(--gutter));
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    padding-inline: var(--gutter);
+    scroll-padding-inline: var(--gutter);
+    scroll-snap-type: x mandatory;
+  }
+
+  .list[data-screens] li {
+    border-top: 0;
+    padding-top: 0;
+    scroll-snap-align: start;
+  }
+}
+
+@media (min-width: 761px) {
+  .list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-top: 3.5rem;
+  }
+
+  .list[data-screens] li {
+    border-top: 0;
+    padding-top: 0;
+  }
+}

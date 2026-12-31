@@ -9,7 +9,7 @@ async function getHtml(path) {
   return response.text();
 }
 
-const routes = ["/", "/services", "/solutions", "/projects", "/about", "/faq", "/contact", "/privacy"];
+const routes = ["/", "/services", "/projects", "/about", "/contact", "/privacy"];
 
 test("every route renders one heading, a canonical link and breadcrumbs", async () => {
   for (const path of routes) {
@@ -30,13 +30,12 @@ test("the loader can find its landing spot and the page it releases", async () =
   assert.match(link, /bracketdex-logo-regular-light\.svg/);
 });
 
-test("menu keeps every destination, contact keeps its form, FAQ keeps structured answers", async () => {
+test("menu keeps every destination and contact keeps its form", async () => {
   const home = await getHtml("/");
-  for (const path of ["/", "/services", "/solutions", "/projects", "/about", "/faq", "/contact"]) {
+  for (const path of ["/", "/services", "/projects", "/about", "/contact"]) {
     assert.ok(home.includes(`href="${path}"`), `${path} is linked`);
   }
   assert.match(await getHtml("/contact"), /id="contact-form"/);
-  assert.match(await getHtml("/faq"), /"@type":"FAQPage"/);
 });
 
 test("home shows the locked headline, the five-page menu and a labelled sample screen", async () => {
@@ -109,4 +108,38 @@ test("about page says who we are and how we work, with no unproven claim", async
     assert.ok(text.includes(line), line);
   }
   assert.ok(!html.includes("8×"), "old growth claim is gone");
+});
+
+test("home shows three real projects before the questions", async () => {
+  const html = await getHtml("/");
+  const start = html.indexOf('id="home-work"');
+  assert.ok(start > 0 && start < html.indexOf('id="questions"'));
+  const scene = html.slice(start, html.indexOf('id="questions"'));
+  for (const line of ["WiseMelon", "ReManage Society", "Samavet", "See all work", 'href="/projects"']) {
+    assert.ok(scene.includes(line), line);
+  }
+});
+
+test("contact page offers call and email first, then the form with an optional phone", async () => {
+  const html = await getHtml("/contact");
+  const call = html.indexOf('href="tel:+918605589062"');
+  const mail = html.indexOf('href="mailto:bracketdevs.teams@gmail.com"');
+  const form = html.indexOf('id="contact-form"');
+  assert.ok(call > 0 && call < form && mail > 0 && mail < form);
+  assert.ok(html.includes("Tell us what slows you down."));
+  assert.ok(html.includes('id="phone"'));
+});
+
+test("removed pages send visitors on and leave the footer and sitemap", async () => {
+  for (const [from, to] of [["/solutions", "/services"], ["/faq", "/#questions"]]) {
+    const response = await fetch(new URL(from, baseUrl), { redirect: "manual" });
+    assert.equal(response.status, 308, from);
+    assert.equal(response.headers.get("location"), to, from);
+  }
+  const home = await getHtml("/");
+  const sitemap = await getHtml("/sitemap.xml");
+  for (const path of ["/solutions", "/faq"]) {
+    assert.ok(!home.includes(`href="${path}"`), `${path} link`);
+    assert.ok(!sitemap.includes(`${path}<`), `${path} in sitemap`);
+  }
 });

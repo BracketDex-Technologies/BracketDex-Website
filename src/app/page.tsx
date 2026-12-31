@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { JsonLd } from "@/components/seo/json-ld";
 import { Hero } from "@/components/site/hero";
+import { HomeWork } from "@/components/site/home-work";
 import { HowItRuns } from "@/components/site/how-it-runs";
 import { OneOrder } from "@/components/site/one-order";
 import { Questions } from "@/components/site/questions";
@@ -19,6 +20,7 @@ export default function Home() {
       <OneOrder />
       <Services />
       <HowItRuns />
+      <HomeWork />
       <Questions />
     </main>
   );
