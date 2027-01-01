@@ -144,7 +144,8 @@ export function SiteLoader() {
       // Keep the intro within its wall-clock budget even when a frame is dropped.
       const started = performance.now();
       const elapsed = (started - Number(html.dataset.siteLoaderStarted)) / 1000;
-      const budget = Math.min(4.8, Math.max(1.8, 5.75 - elapsed));
+      // Plays the 4.8s timeline at about double speed; same steps, same order.
+      const budget = Math.min(2.4, Math.max(1.2, 2.9 - elapsed));
       const tick = (now: number) => {
         if (cancelled) return;
         timeline?.time(Math.min((now - started) / (budget * 1000), 1) * 4.8);

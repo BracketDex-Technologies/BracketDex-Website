@@ -1,0 +1,285 @@
+/* Default is a plain list: each step followed by its screen. */
+.section {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.stage {
+  position: relative;
+  padding: 6rem var(--gutter) 4.5rem;
+}
+
+.headline {
+  max-width: 13ch;
+  font-size: clamp(2.25rem, min(9vw, 7svh), 3.75rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 1.25rem;
+  margin-top: 4rem;
+}
+
+.step h3 {
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.detail {
+  max-width: 26rem;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+.detail dt {
+  margin-top: 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.sample {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 1.25rem;
+  font-size: 0.75rem;
+  opacity: 0.65;
+}
+
+.window {
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--white);
+  box-shadow: 0 30px 70px -34px rgb(0 0 0 / 0.4);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.bar {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid rgb(0 0 0 / 0.07);
+  padding: 0.85rem 1.25rem;
+  font-size: 0.8125rem;
+}
+
+.bar span {
+  opacity: 0.6;
+}
+
+.today,
+.row {
+  display: grid;
+  align-items: center;
+  gap: 0.75rem;
+  border-bottom: 1px solid rgb(0 0 0 / 0.07);
+  padding: 1rem 1.25rem;
+}
+
+.today {
+  grid-template-columns: 1fr auto;
+}
+
+.row {
+  grid-template-columns: 1.2fr 1fr 1fr;
+  min-height: 3.4rem;
+}
+
+.row > :nth-child(4) {
+  display: none;
+}
+
+.head {
+  min-height: 0;
+  padding-block: 0.7rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  opacity: 0.6;
+}
+
+.strong {
+  font-weight: 700;
+}
+
+.blank {
+  width: 70%;
+  height: 0.875rem;
+  border-radius: 3px;
+  background: rgb(12 13 14 / 0.1);
+}
+
+.draft {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0.875rem;
+  border: 1.5px dashed rgb(12 13 14 / 0.25);
+  border-radius: 8px;
+  padding: 0.875rem;
+}
+
+.comment {
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--white);
+  padding: 0.7rem 1rem;
+}
+
+.done {
+  padding: 1.25rem;
+  opacity: 0.65;
+}
+
+.request {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0.875rem;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--white);
+  padding: 1rem 1.125rem;
+}
+
+@media (min-width: 761px) {
+  .row {
+    grid-template-columns: 1.3fr 1fr 1fr 1.3fr;
+  }
+
+  .row > :nth-child(4) {
+    display: block;
+  }
+
+  /* Wide but not pinned (motion off, short screen): words left, screen right. */
+  .section:not([data-live]) .step {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    grid-template-rows: auto 1fr;
+    column-gap: 3rem;
+  }
+
+  .section:not([data-live]) .window {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: start;
+  }
+}
+
+/*
+ * Pinned (data-live): the screen stays, the steps change with scroll.
+ * Names below the open step move down by transform, so nothing reflows.
+ */
+.section[data-live] {
+  height: 380svh;
+}
+
+.section[data-live] .stage {
+  --head-top: clamp(6rem, 14svh, 8rem);
+  --head-size: clamp(1.75rem, min(3.7vw, 7svh), 3.75rem);
+  --list-top: calc(var(--head-top) + 2.08 * var(--head-size) + clamp(1.5rem, 6svh, 4rem));
+  --row: clamp(2.25rem, 5.6svh, 3.25rem);
+  --open: clamp(12rem, 27svh, 14rem);
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  padding: 0;
+}
+
+.section[data-live] .headline {
+  position: absolute;
+  top: var(--head-top);
+  left: var(--gutter);
+  width: 13ch;
+  font-size: var(--head-size);
+}
+
+.section[data-live] .step {
+  display: block;
+  margin: 0;
+}
+
+.section[data-live] .step h3,
+.section[data-live] .detail {
+  position: absolute;
+  left: var(--gutter);
+  width: 30vw;
+  max-width: 24rem;
+}
+
+.section[data-live] .step h3 {
+  top: calc(var(--list-top) + var(--i) * var(--row));
+  font-size: clamp(1.5rem, 4svh, 2.125rem);
+  opacity: 0.5;
+  transition:
+    transform 450ms var(--ease-physical),
+    opacity 250ms ease;
+}
+
+.section[data-live] .detail {
+  top: calc(var(--list-top) + (var(--i) + 1) * var(--row));
+  font-size: clamp(0.9375rem, 2.2svh, 1.0625rem);
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.section[data-live] .window {
+  position: absolute;
+  top: calc(50% + 1.5rem);
+  right: var(--gutter);
+  left: 41%;
+  height: clamp(22rem, 58svh, 30rem);
+  opacity: 0;
+  transform: translateY(-50%);
+  transition: opacity 250ms ease;
+}
+
+.section[data-live][data-step="0"] .step:nth-child(n + 2) h3 {
+  transform: translateY(var(--open));
+}
+
+.section[data-live][data-step="1"] .step:nth-child(n + 3) h3 {
+  transform: translateY(var(--open));
+}
+
+.section[data-live][data-step="2"] .step:nth-child(n + 4) h3 {
+  transform: translateY(var(--open));
+}
+
+.section[data-live][data-step="0"] .step:nth-child(1) h3,
+.section[data-live][data-step="1"] .step:nth-child(2) h3,
+.section[data-live][data-step="2"] .step:nth-child(3) h3,
+.section[data-live][data-step="3"] .step:nth-child(4) h3 {
+  opacity: 1;
+}
+
+/* Narrow desktops and upright tablets: the words wrap more, so give them more room. */
+@media (max-width: 1023px) {
+  .section[data-live] .stage {
+    --open: 15rem;
+  }
+
+  .section[data-live] .step h3,
+  .section[data-live] .detail {
+    width: 34vw;
+  }
+
+  .section[data-live] .window {
+    left: 43%;
+  }
+}
+
+/* The new words and screen wait a moment so the old ones are gone first. */
+.section[data-live][data-step="0"] .step:nth-child(1) :is(.detail, .window),
+.section[data-live][data-step="1"] .step:nth-child(2) :is(.detail, .window),
+.section[data-live][data-step="2"] .step:nth-child(3) :is(.detail, .window),
+.section[data-live][data-step="3"] .step:nth-child(4) :is(.detail, .window) {
+  opacity: 1;
+  transition: opacity 300ms ease 150ms;
+}

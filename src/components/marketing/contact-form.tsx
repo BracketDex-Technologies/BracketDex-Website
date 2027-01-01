@@ -8,15 +8,14 @@ import { caseStudies } from "@/content/case-studies";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
-import { Button } from "@/components/ui/button";
 import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { cn } from "@/lib/utils";
 
 const contactFormSchema = z.object({
   name: z.string().trim().min(2, "Enter your name.").max(120, "Use 120 characters or fewer."),
   email: z.string().trim().email("Enter a valid email address.").max(254),
+  phone: z.string().trim().max(30, "Use 30 characters or fewer.").optional(),
   company: z.string().trim().max(160, "Use 160 characters or fewer.").optional(),
   message: z.string().trim().min(10, "Share a short project or business challenge.").max(5000, "Use 5,000 characters or fewer."),
   website: z.string().max(0).optional(),
@@ -44,6 +43,7 @@ export function ContactForm({ className }: ContactFormProps = {}) {
       email: "",
       message: "",
       name: "",
+      phone: "",
     },
   });
 
@@ -79,7 +79,7 @@ export function ContactForm({ className }: ContactFormProps = {}) {
       const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ access_key: accessKey, subject: "New BracketDex enquiry", from_name: "BracketDex website", name: values.name, email: values.email, company: values.company || "Not provided", message: values.message }),
+        body: JSON.stringify({ access_key: accessKey, subject: "New BracketDex enquiry", from_name: "BracketDex website", name: values.name, email: values.email, phone: values.phone || "Not provided", company: values.company || "Not provided", message: values.message }),
       });
       const result = await response.json().catch(() => null);
       if (!response.ok || result?.success !== true) {
@@ -94,15 +94,13 @@ export function ContactForm({ className }: ContactFormProps = {}) {
 
   return (
     <form
-      aria-describedby="contact-form-description contact-privacy-note"
-      className={cn("rounded-xl border border-border bg-card p-6 shadow-soft", className)}
+      aria-describedby="contact-privacy-note"
+      aria-labelledby="write"
+      className={className}
       id="contact-form"
       noValidate
       onSubmit={handleSubmit(onSubmit)}
     >
-      <p className="mb-6 text-sm text-muted-foreground" id="contact-form-description">
-        Share your requirement below and we’ll get back to you.
-      </p>
       <FieldGroup>
         <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden"><label htmlFor="website">Website</label><Input autoComplete="off" id="website" tabIndex={-1} {...register("website")} /></div>
         <Field data-invalid={Boolean(errors.name)}>
@@ -115,19 +113,24 @@ export function ContactForm({ className }: ContactFormProps = {}) {
           <Input aria-describedby={errors.email ? "email-error" : undefined} aria-invalid={Boolean(errors.email)} autoComplete="email" id="email" type="email" {...register("email")} />
           <FieldError errors={[errors.email]} id="email-error" />
         </Field>
+        <Field data-invalid={Boolean(errors.phone)}>
+          <FieldLabel htmlFor="phone">Phone (optional)</FieldLabel>
+          <Input aria-describedby={errors.phone ? "phone-error" : undefined} aria-invalid={Boolean(errors.phone)} autoComplete="tel" id="phone" type="tel" {...register("phone")} />
+          <FieldError errors={[errors.phone]} id="phone-error" />
+        </Field>
         <Field>
-          <FieldLabel htmlFor="company">Company</FieldLabel>
+          <FieldLabel htmlFor="company">Company (optional)</FieldLabel>
           <Input autoComplete="organization" id="company" {...register("company")} />
         </Field>
         <Field data-invalid={Boolean(errors.message)}>
-          <FieldLabel htmlFor="message">Message</FieldLabel>
-          <Textarea aria-describedby={errors.message ? "message-error" : undefined} aria-invalid={Boolean(errors.message)} id="message" rows={5} placeholder="What would you like to build or improve? Share your goals, current challenge, and any timeline." {...register("message")} />
+          <FieldLabel htmlFor="message">What would you like to build or fix?</FieldLabel>
+          <Textarea aria-describedby={errors.message ? "message-error" : undefined} aria-invalid={Boolean(errors.message)} id="message" rows={5} placeholder="Your goal, what is hard today, and any timing." {...register("message")} />
           <FieldError errors={[errors.message]} id="message-error" />
         </Field>
         <p className="col-span-full text-sm leading-6" id="contact-privacy-note">We use your details to respond to your enquiry. Please avoid sharing passwords or sensitive information. <Link className="underline underline-offset-4" href="/privacy">Read our privacy policy</Link>.</p>
-        <Button aria-disabled={isSubmitting || undefined} disabled={isSubmitting} type="submit">
-          {isSubmitting ? "Sending…" : "Send Enquiry"}
-        </Button>
+        <button aria-disabled={isSubmitting || undefined} className="btn btn-solid" disabled={isSubmitting} type="submit">
+          {isSubmitting ? "Sending…" : "Send enquiry"}
+        </button>
         {status ? (
           <p aria-live="polite" className="text-sm leading-6 text-muted-foreground" role="status">
             {status}

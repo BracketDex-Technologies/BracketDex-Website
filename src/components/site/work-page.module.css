@@ -1,0 +1,149 @@
+/* A calm reading page. Projects with a real screen show it; the others stay words only. */
+.page {
+  background: var(--paper);
+  color: var(--ink);
+  padding: 7.5rem var(--gutter) 6rem;
+}
+
+.headline {
+  font-size: clamp(2.375rem, 5vw, 4.5rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+}
+
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 1.5rem;
+  margin-top: 3.5rem;
+  border-top: 1px solid rgb(12 13 14 / 0.14);
+  padding-top: 2rem;
+}
+
+.project h2,
+.more > h2 {
+  font-size: clamp(2.125rem, 3.2vw, 2.75rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.project header p {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  opacity: 0.7;
+}
+
+.story {
+  display: grid;
+  align-content: start;
+  gap: 1.25rem;
+}
+
+.story h3 {
+  margin-bottom: 0.35rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.story p {
+  max-width: 32rem;
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+.screen {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  background: var(--white);
+  box-shadow: 0 30px 70px -34px rgb(0 0 0 / 0.4);
+}
+
+.project[data-screen] .screen {
+  order: -1;
+}
+
+.more {
+  margin-top: 6rem;
+}
+
+.more ul {
+  margin-top: 1.75rem;
+}
+
+.more li {
+  display: grid;
+  gap: 0.25rem 1.5rem;
+  border-top: 1px solid rgb(12 13 14 / 0.14);
+  padding: 1.1rem 0;
+}
+
+.more li h3 {
+  font-size: clamp(1.25rem, 2vw, 1.625rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.more li p {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  opacity: 0.75;
+}
+
+@media (min-width: 761px) {
+  .project {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    column-gap: 3rem;
+    margin-top: 5rem;
+    padding-top: 2.5rem;
+  }
+
+  /* With a screen: words in one column, picture in the other, sides taking turns. */
+  .project[data-screen] {
+    grid-template-rows: auto 1fr;
+  }
+
+  .project[data-screen] header,
+  .project[data-screen] .story {
+    grid-column: 1;
+  }
+
+  .project[data-screen] .screen {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: start;
+    order: 0;
+  }
+
+  .project[data-screen]:nth-of-type(even) {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  }
+
+  .project[data-screen]:nth-of-type(even) header,
+  .project[data-screen]:nth-of-type(even) .story {
+    grid-column: 2;
+  }
+
+  .project[data-screen]:nth-of-type(even) .screen {
+    grid-column: 1;
+  }
+
+  .more li {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 3fr) minmax(0, 4fr);
+    align-items: baseline;
+  }
+
+  .more li p {
+    font-size: 1rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .project:not([data-screen]) .story {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 2.5rem;
+  }
+}

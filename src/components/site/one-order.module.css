@@ -1,0 +1,382 @@
+/* Default is a still page: headline, the five pieces, headline, the record. */
+.scene {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.5rem;
+  padding: 6rem var(--gutter) 5rem;
+}
+
+.heading {
+  font-size: clamp(2.25rem, min(11vw, 5.6svh), 3.25rem);
+  text-align: center;
+}
+
+.heading span {
+  display: block;
+}
+
+.line {
+  display: none;
+}
+
+.pieces {
+  display: flex;
+  width: 100%;
+  max-width: 68rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.card,
+.record {
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 0 30px 60px -28px #000;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.card {
+  width: min(20rem, 100%);
+}
+
+.source {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid rgb(0 0 0 / 0.07);
+  padding: 0.65rem 1rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.source .quiet {
+  font-weight: 400;
+}
+
+.quiet {
+  opacity: 0.6;
+}
+
+.text {
+  padding: 0.75rem 1rem;
+}
+
+.name {
+  color: #b93a11;
+  font-weight: 700;
+}
+
+.rows p {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid rgb(0 0 0 / 0.07);
+  padding: 0.5rem 1rem;
+}
+
+.message {
+  width: fit-content;
+  max-width: 94%;
+  border-radius: 10px;
+  background: #efeee9;
+  padding: 0.55rem 0.75rem;
+}
+
+.reply {
+  margin: 0.5rem 0 0 auto;
+}
+
+/* The old program keeps its square grey look. */
+.old {
+  border-radius: 2px;
+  background: #d9d9d6;
+}
+
+.old .source {
+  background: #b9b9b5;
+}
+
+.field {
+  margin-top: 0.4rem;
+  border: 1px solid #777;
+  background: #fff;
+  padding: 0.3rem 0.5rem;
+}
+
+.record {
+  width: min(34rem, 100%);
+}
+
+.recordTop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 1.25rem;
+}
+
+.recordTop strong {
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 1.4rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  border-top: 1px solid rgb(0 0 0 / 0.07);
+  padding: 0.85rem 1.25rem;
+}
+
+.step b,
+.step small {
+  display: block;
+}
+
+.step small {
+  opacity: 0.65;
+}
+
+.step em {
+  font-size: 0.75rem;
+  font-style: normal;
+  opacity: 0.65;
+}
+
+.dot {
+  position: relative;
+  width: 1.4rem;
+  height: 1.4rem;
+  border: 1.5px solid rgb(12 13 14 / 0.3);
+  border-radius: 50%;
+}
+
+.tick {
+  position: absolute;
+  inset: -1.5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.tick::after {
+  position: absolute;
+  top: 0.28rem;
+  left: 0.5rem;
+  width: 0.3rem;
+  height: 0.6rem;
+  border: solid var(--ink);
+  border-width: 0 2px 2px 0;
+  content: "";
+  transform: rotate(45deg);
+}
+
+.sample {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 1.25rem;
+  font-size: 0.75rem;
+  opacity: 0.55;
+}
+
+/* Pinned scene, only once the script has taken over (data-live). */
+.scene[data-live] {
+  height: 260svh;
+}
+
+.scene[data-live] .stage {
+  position: sticky;
+  top: 0;
+  display: block;
+  height: 100svh;
+  overflow: hidden;
+  padding: 0;
+}
+
+.scene[data-live] .heading {
+  position: absolute;
+  inset: 5.75rem var(--gutter) auto;
+}
+
+.scene[data-live] .record {
+  position: absolute;
+  z-index: 2;
+  top: 13.5rem;
+  left: 1rem;
+  right: 1rem;
+  width: auto;
+}
+
+/* Phone: four pieces stepped left and right, stacked so none covers another's words. */
+.scene[data-live] .pieces {
+  position: static;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: clamp(0.5rem, calc(12svh - 4.5rem), 1.25rem);
+  /* Clears the two-line headline, whatever size it takes. */
+  padding: calc(6.9rem + 2.1 * clamp(2.25rem, min(11vw, 5.6svh), 3.25rem)) 1rem 0;
+}
+
+.scene[data-live] .card {
+  position: relative;
+  z-index: 1;
+  width: 82%;
+  flex: none;
+  align-self: flex-start;
+  font-size: 0.8125rem;
+}
+
+.scene[data-live] .sheet,
+.scene[data-live] .bill {
+  align-self: flex-end;
+}
+
+.scene[data-live] .source {
+  padding-block: 0.35rem;
+}
+
+.scene[data-live] .text {
+  padding-block: 0.4rem;
+}
+
+.scene[data-live] .rows p {
+  padding-block: 0.22rem;
+}
+
+.scene[data-live] .message {
+  padding-block: 0.3rem;
+}
+
+.scene[data-live] .reply {
+  margin-top: 0.3rem;
+}
+
+.scene[data-live] .old {
+  display: none;
+}
+
+.scene[data-live] .call {
+  rotate: -1.5deg;
+}
+
+.scene[data-live] .sheet {
+  rotate: 1.5deg;
+}
+
+.scene[data-live] .chat {
+  rotate: -1deg;
+}
+
+.scene[data-live] .bill {
+  rotate: 1.5deg;
+}
+
+@media (min-width: 761px) {
+  .heading {
+    font-size: clamp(2.75rem, min(6vw, 9.5svh), 5.25rem);
+  }
+
+  .scene[data-live] {
+    height: 300svh;
+  }
+
+  .scene[data-live] .before {
+    inset: 0 var(--gutter);
+    display: flex;
+    height: fit-content;
+    flex-direction: column;
+    margin: auto 0;
+  }
+
+  .scene[data-live] .after {
+    inset: 0 auto 0 var(--gutter);
+    height: fit-content;
+    margin: auto 0;
+    text-align: left;
+  }
+
+  .scene[data-live] .record {
+    inset: 0 8% 0 auto;
+    width: min(34rem, 44vw);
+    height: fit-content;
+    margin: auto 0;
+  }
+
+  .scene[data-live] .line {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: var(--accent);
+    stroke-dasharray: 1;
+    stroke-width: 1.5;
+  }
+
+  /* Wider screens scatter all five round the headline. */
+  .scene[data-live] .pieces {
+    display: block;
+    padding: 0;
+  }
+
+  .scene[data-live] .card {
+    position: absolute;
+    width: clamp(14rem, 22vw, 21rem);
+    font-size: 0.875rem;
+  }
+
+  .scene[data-live] .old {
+    display: block;
+    top: 64%;
+    right: 7%;
+    rotate: -3deg;
+  }
+
+  .scene[data-live] .call {
+    top: 15%;
+    left: 6%;
+    rotate: -4deg;
+  }
+
+  .scene[data-live] .sheet {
+    top: 14%;
+    right: 6%;
+    rotate: 3deg;
+  }
+
+  .scene[data-live] .chat {
+    top: 66%;
+    left: 8%;
+    rotate: 3deg;
+  }
+
+  .scene[data-live] .bill {
+    top: 76%;
+    right: auto;
+    left: 41%;
+    rotate: -2deg;
+  }
+}
+
+/* Motion turned off: one soft fade, nothing moves. */
+@media (prefers-reduced-motion: reduce) {
+  .stage {
+    animation: soft-in 0.4s ease both !important;
+  }
+}
+
+@keyframes soft-in {
+  from {
+    opacity: 0;
+  }
+}

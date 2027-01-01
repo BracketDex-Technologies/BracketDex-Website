@@ -1,5 +1,4 @@
 import { marketingContent } from "./marketing";
-import { caseStudyCards } from "./case-studies";
 import { contactDetails } from "@/lib/site";
 
 export type PageCard = {
@@ -62,65 +61,6 @@ export const pageContent = {
       },
     ],
   },
-  solutions: {
-    title: "Business Technology Solutions",
-    description:
-      "Technology solutions designed to improve efficiency, automate operations, and support business growth.",
-    eyebrow: "Solutions",
-    primaryCta: "Book Consultation",
-    secondaryCta: "View Services",
-    sections: [
-      {
-        label: "Problems",
-        title: "Business Problems",
-        description:
-          "Solutions start with the operational, product, and scaling challenges documented for growing businesses.",
-        cards: marketingContent.homepage.problemGroups.map((group) => ({
-          title: group.title,
-          description: group.challenges.join(", "),
-        })),
-      },
-      {
-        label: "Outcomes",
-        title: "Solution Categories",
-        description: "Each category is framed around the business outcome it supports.",
-        cards: marketingContent.solutions.map((solution) => ({
-          title: solution.title,
-          description: solution.outcome,
-        })),
-      },
-      {
-        label: "Case Studies",
-        title: "Practical Solutions In Action",
-        description:
-          "From school ID cards to community operations: a glimpse of how we turn recurring work into useful software.",
-        cards: caseStudyCards,
-      },
-      {
-        label: "Why BracketDex",
-        title: "Why Choose BracketDex",
-        description:
-          "The solution model favors business-first thinking, transparent communication, scalable architecture, and long-term value.",
-        cards: marketingContent.whyChooseUs,
-      },
-      {
-        label: "Partnership",
-        title: "Outcome-Focused Partnership",
-        description:
-          "The documented positioning is not feature vending. BracketDex should read as a strategic technology partner.",
-        cards: [
-          {
-            title: "Traditional Agency",
-            description: "Feature-focused, limited support, short-term engagement.",
-          },
-          {
-            title: "BracketDex Technologies",
-            description: "Outcome-focused, strategic partnership, long-term collaboration.",
-          },
-        ],
-      },
-    ],
-  },
   projects: {
     title: "Projects & Case Studies",
     description:
@@ -133,7 +73,7 @@ export const pageContent = {
   about: {
     title: "About BracketDex Technologies",
     description:
-      "Learn about BracketDex Technologies, our mission, vision, and commitment to helping businesses grow through technology.",
+      "Who BracketDex Technologies is, how we work, and where to find us in Pune.",
     eyebrow: "About",
     primaryCta: contactCta,
     secondaryCta: "View Services",

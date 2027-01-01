@@ -1,0 +1,275 @@
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem var(--gutter);
+  color: var(--ink);
+  transition:
+    color 0.25s,
+    background-color 0.25s,
+    box-shadow 0.25s;
+}
+
+.header[data-nav-tone="dark"] {
+  color: var(--white);
+}
+
+/* Solid once the page moves, so text never runs through the wordmark. */
+.header[data-scrolled] {
+  background: var(--paper);
+  box-shadow: 0 1px 0 rgb(12 13 14 / 0.1);
+}
+
+.header[data-scrolled][data-nav-tone="dark"] {
+  background: var(--ink);
+  box-shadow: 0 1px 0 rgb(251 250 247 / 0.14);
+}
+
+/* Over the orange and white service panels the bar takes their colour. */
+.header[data-scrolled][data-nav-tone="accent"] {
+  background: var(--accent);
+}
+
+.header[data-scrolled][data-nav-tone="white"] {
+  background: var(--white);
+}
+
+.header[data-nav-tone="accent"] .actions > :global(.btn):hover {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--white);
+}
+
+.wordmark {
+  display: block;
+  flex: none;
+  width: 9.9rem;
+}
+
+.wordmark img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.header:not([data-nav-tone="dark"]) .logoLight,
+.header[data-nav-tone="dark"] .logoDark {
+  display: none;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  transition: opacity 0.5s var(--ease-physical);
+}
+
+/* Links wait for the loader's wordmark to land. */
+:global(html[data-site-loader="pending"]) .actions {
+  opacity: 0;
+}
+
+.inline {
+  display: none;
+  gap: 2.1rem;
+  margin-right: 1.4rem;
+  font-size: 0.95rem;
+}
+
+.inline a {
+  padding: 0.6rem 0;
+  background: linear-gradient(currentColor, currentColor) left bottom 0.3rem / 0% 1px no-repeat;
+  transition: background-size 0.25s var(--ease-physical);
+}
+
+.inline a:active {
+  opacity: 0.6;
+}
+
+.inline a:focus-visible,
+.inline a[aria-current="page"] {
+  background-size: 100% 1px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .inline a:hover {
+    background-size: 100% 1px;
+  }
+}
+
+.toggle {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-content: center;
+  gap: 6px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.16s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.toggle:active {
+  transform: scale(0.92);
+}
+
+.toggle span {
+  width: 1rem;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform 0.3s var(--ease-physical);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .toggle:hover span:first-child {
+    transform: translateX(-3px);
+  }
+
+  .toggle:hover span:last-child {
+    transform: translateX(3px);
+  }
+}
+
+.menu {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  height: 100dvh;
+  max-height: none;
+  overflow-y: auto;
+  border: 0;
+  padding: 1rem var(--gutter) 1.75rem;
+  background: var(--paper);
+  color: var(--ink);
+  opacity: 0;
+  transform: translateY(-1rem);
+  transition:
+    opacity 0.2s var(--ease-physical),
+    transform 0.2s var(--ease-physical),
+    display 0.2s allow-discrete,
+    overlay 0.2s allow-discrete;
+}
+
+.menu[open] {
+  display: flex;
+  flex-direction: column;
+  opacity: 1;
+  transform: none;
+  transition-duration: 0.25s;
+}
+
+@starting-style {
+  .menu[open] {
+    opacity: 0;
+    transform: translateY(-1rem);
+  }
+}
+
+:global(html):has(.menu[open]) {
+  overflow: hidden;
+}
+
+.menuTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Links sit low, where a thumb reaches. */
+.menuBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-top: 2rem;
+}
+
+.links li {
+  border-top: 1px solid rgb(12 13 14 / 0.14);
+}
+
+/* The last link settles within 0.3s. */
+.menu[open] .links li {
+  transition:
+    opacity 0.2s var(--ease-physical) calc(var(--i) * 30ms),
+    transform 0.2s var(--ease-physical) calc(var(--i) * 30ms);
+}
+
+@starting-style {
+  .menu[open] .links li {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+}
+
+.links a {
+  display: block;
+  padding: 0.2em 0;
+  font-size: clamp(2.25rem, 7dvh, 3.5rem);
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  transition: color 0.2s;
+}
+
+.links a[aria-current="page"],
+.links a:active {
+  color: var(--accent);
+}
+
+.menuCta {
+  justify-content: center;
+  margin-top: 1.25rem;
+  min-height: 3.25rem;
+}
+
+.wordmark img {
+  display: block;
+}
+
+@media (min-width: 761px) {
+  .wordmark {
+    width: 11.34rem;
+  }
+
+  .inline {
+    display: flex;
+  }
+
+  .toggle {
+    display: none;
+  }
+}
+
+/* .btn sets its own display, so these need the extra class to win. */
+.actions .cta {
+  display: none;
+}
+
+@media (min-width: 761px) {
+  .actions .cta {
+    display: inline-flex;
+  }
+}
+
+/* Motion turned off: the menu only fades. !important beats the global reduced-motion rule. */
+@media (prefers-reduced-motion: reduce) {
+  .menu,
+  .menu[open] {
+    transform: none;
+    transition:
+      opacity 0.2s ease,
+      display 0.2s allow-discrete,
+      overlay 0.2s allow-discrete !important;
+  }
+
+  .menu[open] .links li {
+    transform: none;
+    transition: none;
+  }
+}
